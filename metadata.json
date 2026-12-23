@@ -1,0 +1,6 @@
+{
+  "name": "AIsian Finance Manager",
+  "description": "Gamified mobile finance application with Asian-parent mentor system, budget tracking, rewards, AI Money Coach, and leaderboard.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
