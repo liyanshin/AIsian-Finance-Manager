@@ -38,7 +38,7 @@ export const RewardsScreen: React.FC<RewardsScreenProps> = ({
         </button>
         <div>
           <h1 className="font-['Space_Grotesk'] text-xl font-extrabold">Rewards Hub</h1>
-          <p className="text-xs text-neutral-400">Spend Kinetic Points & unlock perks</p>
+          <p className="text-xs text-neutral-400">Spend Pocketmoney coins & unlock perks</p>
         </div>
       </div>
 
@@ -46,10 +46,10 @@ export const RewardsScreen: React.FC<RewardsScreenProps> = ({
         <div className="flex items-center justify-between">
           <div>
             <div className="text-[10px] uppercase tracking-widest text-purple-200 font-semibold">
-              Kinetic Points Balance
+              Pocketmoney coins Balance
             </div>
-            <div className="font-['Space_Grotesk'] text-4xl font-extrabold mt-1">
-              {kp.toLocaleString()} <span className="text-lg text-amber-200">KP</span>
+            <div className={`font-['Space_Grotesk'] text-4xl font-extrabold mt-1 ${kp < 0 ? 'text-rose-200' : ''}`}>
+              {kp.toLocaleString()} <span className={`text-lg ${kp < 0 ? 'text-rose-300' : 'text-amber-200'}`}>PM</span>
             </div>
           </div>
 
@@ -90,17 +90,17 @@ export const RewardsScreen: React.FC<RewardsScreenProps> = ({
             <Flame size={14} />
             <span>No-Impulse Streak</span>
           </div>
-          <div className="font-['Space_Grotesk'] text-xl font-extrabold">7 Days</div>
-          <div className="text-[10px] text-neutral-400">+50 KP bonus daily</div>
+          <div className="font-['Space_Grotesk'] text-xl font-extrabold">Daily Streak</div>
+          <div className="text-[10px] text-neutral-400">+{mentor.dailyStreakPM} PM per day</div>
         </div>
 
         <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-3.5 space-y-1">
           <div className="flex items-center gap-1.5 text-purple-400 text-xs font-bold">
             <Sparkles size={14} />
-            <span>Daily Logging</span>
+            <span>Weekly Bonus</span>
           </div>
-          <div className="font-['Space_Grotesk'] text-xl font-extrabold">12 Days</div>
-          <div className="text-[10px] text-neutral-400">Max boost active</div>
+          <div className="font-['Space_Grotesk'] text-xl font-extrabold">7-Day Goal</div>
+          <div className="text-[10px] text-neutral-400">+{mentor.weeklyStreakPM} PM per week</div>
         </div>
       </div>
 
@@ -137,7 +137,7 @@ export const RewardsScreen: React.FC<RewardsScreenProps> = ({
                   onClick={() => onPurchaseItem(item.id, item.cost)}
                   className="w-full py-2 rounded-xl bg-[#7B2EFF] hover:bg-[#8B46FF] text-white text-[11px] font-bold transition cursor-pointer"
                 >
-                  {item.cost.toLocaleString()} KP
+                  {item.cost.toLocaleString()} PM
                 </button>
               )}
             </div>

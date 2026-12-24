@@ -10,6 +10,7 @@ interface ReactionData {
   daysLeft: number;
   status: 'good' | 'warn' | 'over';
   kpChange: number;
+  kpAfter?: number;
   multiplierChange: number;
   line: string;
 }
@@ -109,20 +110,24 @@ export const SpendingReactionPopup: React.FC<SpendingReactionPopupProps> = ({
 
         <div className="grid grid-cols-2 gap-2.5">
           <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-3 text-center">
-            <div className="text-[10px] text-neutral-400">KP Impact</div>
+            <div className="text-[10px] text-neutral-400">PM Impact</div>
             <div
               className={`font-['Space_Grotesk'] font-extrabold text-sm mt-0.5 ${
                 reaction.kpChange >= 0 ? 'text-emerald-400' : 'text-rose-400'
               }`}
             >
-              {reaction.kpChange >= 0 ? `+${reaction.kpChange}` : reaction.kpChange} KP
+              {reaction.kpChange >= 0 ? `+${reaction.kpChange}` : reaction.kpChange} PM
             </div>
           </div>
 
           <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-3 text-center">
-            <div className="text-[10px] text-neutral-400">New Multiplier</div>
-            <div className="font-['Space_Grotesk'] font-extrabold text-sm text-purple-300 mt-0.5">
-              {reaction.multiplierChange.toFixed(1)}x
+            <div className="text-[10px] text-neutral-400">PM Balance</div>
+            <div
+              className={`font-['Space_Grotesk'] font-extrabold text-sm mt-0.5 ${
+                (reaction.kpAfter ?? 0) < 0 ? 'text-rose-400' : 'text-purple-300'
+              }`}
+            >
+              {reaction.kpAfter !== undefined ? `${reaction.kpAfter} PM` : `${reaction.multiplierChange.toFixed(1)}x`}
             </div>
           </div>
 

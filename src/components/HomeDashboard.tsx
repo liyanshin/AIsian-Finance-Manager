@@ -138,9 +138,9 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
 
         <div className="flex items-center justify-between mt-4 pt-3.5 border-t border-white/15">
           <div className="flex items-center gap-3 text-xs">
-            <span className="flex items-center gap-1 font-semibold text-amber-200">
+            <span className={`flex items-center gap-1 font-semibold ${kp < 0 ? 'text-rose-200' : 'text-amber-200'}`}>
               <Flame size={13} />
-              {kp.toLocaleString()} KP
+              {kp.toLocaleString()} PM
             </span>
             <span className="px-2 py-0.5 rounded-full bg-white/20 font-bold text-[11px]">
               {multiplier.toFixed(1)}x

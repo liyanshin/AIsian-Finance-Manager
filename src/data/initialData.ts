@@ -155,7 +155,7 @@ export const INITIAL_ACHIEVEMENTS: Achievement[] = [
     id: 'a4',
     icon: '💎',
     name: '5.0x Legend',
-    desc: 'Reach the maximum 5.0x Kinetic Multiplier.',
+    desc: 'Reach the maximum 5.0x Pocketmoney coins multiplier.',
     earned: false
   }
 ];

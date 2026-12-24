@@ -47,11 +47,11 @@ export default function App() {
   const [pmTotal, setPmTotal] = useState<number>(5900);
   const [pmLeft, setPmLeft] = useState<number>(3200);
 
-  // Mentor & Gamification State
+  // Mentor & Gamification State (Pocketmoney coins / PMs)
   const [activeMentorId, setActiveMentorId] = useState<number>(3);
-  const [kp, setKp] = useState<number>(2450);
+  const [kp, setKp] = useState<number>(MENTORS[3].initialPM);
   const [multiplier, setMultiplier] = useState<number>(2.4);
-  const [streak] = useState<number>(7);
+  const [streak, setStreak] = useState<number>(7);
 
   // Custom Character Image Links
   const [customMentorImages, setCustomMentorImages] = useState<Record<number, string>>({});
@@ -75,6 +75,7 @@ export default function App() {
       daysLeft: number;
       status: 'good' | 'warn' | 'over';
       kpChange: number;
+      kpAfter?: number;
       multiplierChange: number;
       line: string;
     } | null;
@@ -128,6 +129,9 @@ export default function App() {
     setPmTotal(data.pmAmount || 5000);
     setPmLeft(data.pmAmount || 5000);
     setActiveMentorId(data.mentorId);
+    setKp(MENTORS[data.mentorId]?.initialPM ?? 50);
+    setMultiplier(1.0);
+    setStreak(0);
 
     setGoals((prev) => [
       {
@@ -161,20 +165,35 @@ export default function App() {
       else if (pct >= 0.75) status = 'warn';
     }
 
-    let kpChange = m.rewardKP;
+    let kpChange = 0;
+    let nextPm = kp;
     let newMult = multiplier;
+    let reactionLine = m.lines[status];
 
     if (status === 'over') {
-      kpChange = -m.penaltyKP;
-      setKp((prev) => Math.max(0, prev - m.penaltyKP));
+      kpChange = -m.penaltyPM;
+      nextPm = kp - m.penaltyPM; // Allowed to go negative below 0
+      setKp(nextPm);
+      setStreak(0);
+
       if (m.id === 4) {
         newMult = 1.0;
       } else {
         newMult = Math.max(1.0, multiplier - m.penaltyMult);
       }
       setMultiplier(newMult);
+
+      if (nextPm <= 0) {
+        reactionLine = m.lines.negative;
+      }
     } else {
-      setKp((prev) => prev + m.rewardKP);
+      const nextStreak = streak + 1;
+      const weeklyBonus = nextStreak % 7 === 0 ? m.weeklyStreakPM : 0;
+      kpChange = m.dailyStreakPM + weeklyBonus;
+      nextPm = kp + kpChange;
+      setKp(nextPm);
+      setStreak(nextStreak);
+
       newMult = Math.min(m.maxMult, multiplier + m.rewardMult);
       setMultiplier(newMult);
     }
@@ -189,8 +208,9 @@ export default function App() {
         daysLeft: 18,
         status,
         kpChange,
+        kpAfter: nextPm,
         multiplierChange: newMult,
-        line: m.lines[status]
+        line: reactionLine
       }
     });
   };
@@ -281,6 +301,7 @@ export default function App() {
                     isSelected={activeMentorId === id}
                     onSelect={(mId) => {
                       setActiveMentorId(mId);
+                      setKp(MENTORS[mId]?.initialPM ?? 50);
                       setScreen('home');
                     }}
                     onOpenInfo={(mId) => setActiveInfoMentorId(mId)}
@@ -295,6 +316,7 @@ export default function App() {
                 onClose={() => setActiveInfoMentorId(null)}
                 onSelect={(mId) => {
                   setActiveMentorId(mId);
+                  setKp(MENTORS[mId]?.initialPM ?? 50);
                   setScreen('home');
                 }}
                 customImage={activeInfoMentorId ? customMentorImages[activeInfoMentorId] : undefined}

@@ -58,7 +58,7 @@ export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({ users, onN
           <div className="text-right shrink-0">
             <div className="font-['Space_Grotesk'] text-2xl font-extrabold">#{currentUser.rank}</div>
             <div className="text-[10px] font-bold text-amber-200">
-              {currentUser.score.toLocaleString()} KP
+              {currentUser.score.toLocaleString()} PM
             </div>
           </div>
         </div>
@@ -105,7 +105,7 @@ export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({ users, onN
 
             <div className="text-right shrink-0">
               <div className="font-['Space_Grotesk'] font-extrabold text-xs text-white">
-                {user.score.toLocaleString()} KP
+                {user.score.toLocaleString()} PM
               </div>
               <div className="text-[10px] text-emerald-400 flex items-center justify-end gap-0.5">
                 {user.rankChange > 0 && <TrendingUp size={10} />}

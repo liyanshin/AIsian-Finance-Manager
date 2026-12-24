@@ -94,10 +94,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
         <div className="grid grid-cols-3 gap-2 pt-3 border-t border-white/10 text-center">
           <div className="bg-black/40 rounded-2xl py-2.5 px-2">
-            <div className="font-['Space_Grotesk'] font-extrabold text-sm text-amber-300">
+            <div className={`font-['Space_Grotesk'] font-extrabold text-sm ${kp < 0 ? 'text-rose-400' : 'text-amber-300'}`}>
               {kp.toLocaleString()}
             </div>
-            <div className="text-[10px] text-neutral-400">KP Score</div>
+            <div className="text-[10px] text-neutral-400">PM Score</div>
           </div>
           <div className="bg-black/40 rounded-2xl py-2.5 px-2">
             <div className="font-['Space_Grotesk'] font-extrabold text-sm text-purple-300">

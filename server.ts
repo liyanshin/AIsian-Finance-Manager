@@ -120,7 +120,7 @@ async function startServer() {
     const pmTotal = sanitizeNumber(userData.pmTotal, 0);
     const goalTitle = sanitizeText(userData.goalTitle, MAX_FIELD_LENGTH, "Primary Savings Goal");
     const goalProgress = Math.max(0, Math.min(100, Math.round(sanitizeNumber(userData.goalProgress, 0))));
-    const kp = Math.max(0, Math.round(sanitizeNumber(userData.kp, 0)));
+    const kp = Math.max(-1000000, Math.min(10000000, Math.round(sanitizeNumber(userData.kp, 0))));
     const multiplier = Math.max(1, Math.min(10, sanitizeNumber(userData.multiplier, 1)));
     const streak = Math.max(0, Math.round(sanitizeNumber(userData.streak, 0)));
     const topCategory = sanitizeText(userData.topCategory, 60, "");
@@ -145,14 +145,14 @@ User's Live Financial Snapshot:
 - Remaining Pocket Budget: ${currency}${pmLeft.toLocaleString()} of ${currency}${pmTotal.toLocaleString()}
 - Primary Goal: ${goalTitle} (${goalProgress}% funded)
 - Top Spending Category: ${topCategory || "Not yet specified"}
-- Kinetic Points: ${kp} KP (${multiplier.toFixed(1)}x multiplier)
+- Pocketmoney coins: ${kp} PMs (${multiplier.toFixed(1)}x multiplier)${kp <= 0 ? " [CRITICAL: BALANCE AT OR BELOW ZERO — nag the user to control spending!]" : ""}
 - Discipline Streak: ${streak} days
 
 Guidelines:
-1. Reference the user's real numbers directly using "${currency}".
+1. Reference the user's real numbers directly using "${currency}" and "PM" / "PMs" (Pocketmoney coins).
 2. Keep replies crisp (2-4 sentences, plain text only, no markdown headers).
-3. Offer one concrete, practical action they can take today.
-4. Stay safe and practical — do not claim to execute real bank transfers or give licensed investment advice.
+3. Offer one concrete, practical action they can take today.${kp <= 0 ? "\n4. Their Pocketmoney coins (PMs) have hit 0 or gone negative — firmly nag them in character to control their spending immediately." : ""}
+${kp <= 0 ? "5." : "4."} Stay safe and practical — do not claim to execute real bank transfers or give licensed investment advice.
 `.trim();
 
     try {

@@ -71,21 +71,21 @@ export const MentorCard: React.FC<MentorCardProps> = ({
 
       <div className="grid grid-cols-3 gap-2 text-center">
         <div className="bg-black/45 border border-white/5 rounded-xl py-2 px-1">
-          <div className="text-[9px] uppercase text-neutral-500">Reward</div>
+          <div className="text-[9px] uppercase text-neutral-500">Daily</div>
           <div className="font-['Space_Grotesk'] text-xs font-extrabold text-emerald-400">
-            +{mentor.rewardKP} KP
+            +{mentor.dailyStreakPM} PM
           </div>
         </div>
         <div className="bg-black/45 border border-white/5 rounded-xl py-2 px-1">
-          <div className="text-[9px] uppercase text-neutral-500">Penalty</div>
-          <div className="font-['Space_Grotesk'] text-xs font-extrabold text-rose-400">
-            {mentor.penaltyKP > 0 ? `-${mentor.penaltyKP} KP` : 'None'}
-          </div>
-        </div>
-        <div className="bg-black/45 border border-white/5 rounded-xl py-2 px-1">
-          <div className="text-[9px] uppercase text-neutral-500">Max Mult</div>
+          <div className="text-[9px] uppercase text-neutral-500">Weekly</div>
           <div className="font-['Space_Grotesk'] text-xs font-extrabold text-purple-300">
-            {mentor.maxMult.toFixed(1)}x
+            +{mentor.weeklyStreakPM} PM
+          </div>
+        </div>
+        <div className="bg-black/45 border border-white/5 rounded-xl py-2 px-1">
+          <div className="text-[9px] uppercase text-neutral-500">Overspend</div>
+          <div className="font-['Space_Grotesk'] text-xs font-extrabold text-rose-400">
+            {mentor.penaltyPM > 0 ? `-${mentor.penaltyPM} PM` : '0 PM'}
           </div>
         </div>
       </div>

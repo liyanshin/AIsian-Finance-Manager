@@ -11,8 +11,12 @@ export interface Mentor {
   avatarFallbackEmoji: string;
   themeClass: string;
   color: string;
+  initialPM: number;
+  dailyStreakPM: number;
+  weeklyStreakPM: number;
   rewardKP: number;
   rewardMult: number;
+  penaltyPM: number;
   penaltyKP: number;
   penaltyMult: number;
   maxMult: number;
@@ -21,6 +25,7 @@ export interface Mentor {
     good: string;
     warn: string;
     over: string;
+    negative: string;
   };
   behaviorDetails: {
     overview: string;

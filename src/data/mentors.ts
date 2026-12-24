@@ -16,32 +16,38 @@ export const MENTORS: Record<number, Mentor> = {
     avatarFallbackEmoji: '😎',
     themeClass: 'm1',
     color: '#8B5CF6',
-    rewardKP: 50,
+    initialPM: 100,
+    dailyStreakPM: 5,
+    weeklyStreakPM: 15,
+    rewardKP: 5,
     rewardMult: 0.1,
+    penaltyPM: 0,
     penaltyKP: 0,
     penaltyMult: 0,
     maxMult: 2.0,
     rules: [
-      'Sends a gentle nudge before you exceed a category limit.',
-      'No category locks or harsh penalties — pure encouragement mode.',
-      'Great for beginners or relaxed budgeters.'
+      'Starts with 100 Pocketmoney coins (PMs) saved in your account.',
+      'No PM deduction when overspending (-0 PM) — pure encouragement mode.',
+      'Earn +5 PM per daily streak and +15 PM per weekly streak.'
     ],
     lines: {
-      good: 'Small savings add up — proud of you! Keep the momentum going.',
+      good: 'Small savings add up — proud of you! Keep the streak alive.',
       warn: 'Hey, you are getting close to your category limit. Take it easy on the next buy.',
-      over: 'It is okay! We overspent a little, and tomorrow is a fresh start. Just stay mindful.'
+      over: 'It is okay! We overspent a little and deducted 0 PM. Tomorrow is a fresh start — stay mindful.',
+      negative: 'Yo, your Pocketmoney coins are below zero! Chill on the spending and let us get back on track.'
     },
     behaviorDetails: {
       overview:
-        'Brother is your relaxed financial buddy. He celebrates every positive action and gently reminds you when you are spending quickly.',
+        'Brother is your relaxed financial buddy. He starts you with 100 PMs, celebrates every no-overspend streak, and never deducts PMs when you slip up.',
       spendingRules: [
+        'Starts with 100 Pocketmoney coins (PMs).',
         'Warning triggered at 75% category budget limit.',
-        'Zero penalties for overspending.',
-        'Continuous multiplier boost as long as you log expenses.'
+        'Zero PM deductions for overspending (-0 PM).'
       ],
       rewardsExplanation:
-        '+50 Kinetic Points (KP) per disciplined expense + 0.1x multiplier growth up to 2.0x maximum.',
-      penaltiesExplanation: 'No points or multiplier losses on overspend.'
+        'Keep up your no-overspending streak to earn +5 PM per daily streak and +15 PM per weekly streak.',
+      penaltiesExplanation:
+        '0 PM deducted on overspend. If your PM balance ever falls to 0 or below, Brother will nudge you to control your spending.'
     }
   },
   2: {
@@ -55,31 +61,38 @@ export const MENTORS: Record<number, Mentor> = {
     avatarFallbackEmoji: '😏',
     themeClass: 'm2',
     color: '#C026D3',
-    rewardKP: 50,
+    initialPM: 75,
+    dailyStreakPM: 7,
+    weeklyStreakPM: 12,
+    rewardKP: 7,
     rewardMult: 0.1,
-    penaltyKP: 0,
+    penaltyPM: 5,
+    penaltyKP: 5,
     penaltyMult: 0.1,
     maxMult: 3.0,
     rules: [
-      'Warning pop-ups before a category reaches its limit.',
-      'Witty and teasing comments on every flagged expense.',
-      '-0.1x multiplier penalty when overspending.'
+      'Starts with 75 Pocketmoney coins (PMs) saved in your account.',
+      'Deducts -5 PM every time you overspend a category.',
+      'Earn +7 PM per daily streak and +12 PM per weekly streak.'
     ],
     lines: {
-      good: 'Okay, not bad. Look at you actually saving money for once.',
+      good: 'Okay, not bad. Look at you actually saving your PMs for once.',
       warn: 'Boba again? Bold choice. That is your warning for today — do not test me.',
-      over: 'Seriously? I warned you. Step away from the checkout button and check your budget.'
+      over: 'Seriously? I warned you. -5 PMs gone! Step away from the checkout button.',
+      negative: 'OMG, your Pocketmoney coins are NEGATIVE now! Put the card down and seriously control your spending!'
     },
     behaviorDetails: {
       overview:
-        'Sister gives tough love. She uses witty teasing and clear category warnings to stop impulse buys before they derail your wallet.',
+        'Sister gives tough love. She starts you with 75 PMs and uses witty teasing plus -5 PM penalties to stop impulse buys before they wreck your wallet.',
       spendingRules: [
+        'Starts with 75 Pocketmoney coins (PMs).',
         'Warning pops up at 75% category limit.',
-        'Flagged red at 100% spend.',
-        'Multiplier drop when overspending.'
+        'Flagged red at 100% spend with -5 PM deduction.'
       ],
-      rewardsExplanation: '+50 KP + 0.1x multiplier increase up to 3.0x max.',
-      penaltiesExplanation: '-0.1x multiplier deduction on overspend.'
+      rewardsExplanation:
+        'Keep up your no-overspending streak to earn +7 PM per daily streak and +12 PM per weekly streak.',
+      penaltiesExplanation:
+        '-5 PM deducted on overspend. If PM hits 0 it goes negative, and Sister will nag you nonstop to control your spending.'
     }
   },
   3: {
@@ -93,31 +106,38 @@ export const MENTORS: Record<number, Mentor> = {
     avatarFallbackEmoji: '🧐',
     themeClass: 'm3',
     color: '#6366F1',
-    rewardKP: 50,
+    initialPM: 50,
+    dailyStreakPM: 10,
+    weeklyStreakPM: 20,
+    rewardKP: 10,
     rewardMult: 0.2,
+    penaltyPM: 10,
     penaltyKP: 10,
     penaltyMult: 0.1,
     maxMult: 4.0,
     rules: [
-      'One strict warning before a category is flagged red.',
-      'Direct, disciplined commentary on every transaction.',
-      '-10 KP and -0.1x multiplier penalty on overspend.'
+      'Starts with 50 Pocketmoney coins (PMs) saved in your account.',
+      'Deducts -10 PM on every overspend.',
+      'Earn +10 PM per daily streak and +20 PM per weekly streak.'
     ],
     lines: {
       good: 'Transaction recorded. Discipline beats impulse. Stay focused on your goal.',
-      warn: 'Warning: you are approaching your category limit. Protect long-term stability.',
-      over: 'Category budget breached. Unnecessary spending compromises future security. Penalties applied.'
+      warn: 'Warning: you are approaching your category limit. Protect your Pocketmoney coins.',
+      over: 'Category budget breached. Unnecessary spending costs you -10 PMs. Stay disciplined.',
+      negative: 'Your Pocketmoney coins are in the negative! This is unacceptable — immediately control your spending and review your budget!'
     },
     behaviorDetails: {
       overview:
-        'Father demands focus and structure. He treats budget limits like firm commitments and rewards consistent discipline generously.',
+        'Father demands focus and structure. He starts you with 50 PMs, treats budget limits like firm commitments, and rewards consistent discipline generously.',
       spendingRules: [
+        'Starts with 50 Pocketmoney coins (PMs).',
         'Strict warning at 75% category capacity.',
-        'Immediate red flag on 100% threshold.',
-        'Daily accountability check recommended.'
+        'Immediate -10 PM penalty on 100% threshold.'
       ],
-      rewardsExplanation: '+50 KP + 0.2x fast multiplier growth up to 4.0x max.',
-      penaltiesExplanation: '-10 KP deduction and -0.1x multiplier drop per overspend.'
+      rewardsExplanation:
+        'Keep up your no-overspending streak to earn +10 PM per daily streak and +20 PM per weekly streak.',
+      penaltiesExplanation:
+        '-10 PM deducted per overspend. PM goes negative below 0, and Father will firmly nag you to control your spending.'
     }
   },
   4: {
@@ -131,31 +151,38 @@ export const MENTORS: Record<number, Mentor> = {
     avatarFallbackEmoji: '🤦‍♀️',
     themeClass: 'm4',
     color: '#E11D48',
-    rewardKP: 70,
+    initialPM: 25,
+    dailyStreakPM: 15,
+    weeklyStreakPM: 30,
+    rewardKP: 15,
     rewardMult: 0.25,
-    penaltyKP: 20,
+    penaltyPM: 15,
+    penaltyKP: 15,
     penaltyMult: 999,
     maxMult: 5.0,
     rules: [
-      'Instant accountability reaction on every breached category.',
-      'Multiplier resets to 1.0x and -20 KP on any overspend.',
-      'Highest rewards (+70 KP) and maximum 5.0x multiplier potential.'
+      'Starts with 25 Pocketmoney coins (PMs) saved in your account.',
+      'Deducts -15 PM on any overspend.',
+      'Earn +15 PM per daily streak and +30 PM per weekly streak.'
     ],
     lines: {
-      good: 'Fine. At least you are trying. Do not make me regret trusting you with this budget.',
+      good: 'Fine. At least you are trying. Do not make me regret trusting you with these PMs.',
       warn: "I see what you are buying. The neighbor's kid saves half their income. Just saying.",
-      over: "I didn't raise you to waste money like this! Multiplier reset to 1.0x. Review your balance!"
+      over: "I didn't raise you to waste money like this! -15 PMs deducted. Review your balance right now!",
+      negative: "Are you seeing this?! Your Pocketmoney coins are NEGATIVE! Stop spending immediately and start acting responsible!"
     },
     behaviorDetails: {
       overview:
-        'Mother gives the highest rewards for consistency (+70 KP, 5.0x multiplier), with zero tolerance for blown budgets.',
+        'Mother gives the highest streak rewards (+15 PM daily, +30 PM weekly) starting from just 25 PMs, with strict -15 PM deductions for blown budgets.',
       spendingRules: [
+        'Starts with 25 Pocketmoney coins (PMs).',
         'No grace period once a category hits 100%.',
-        'Multiplier resets back to 1.0x immediately on overspend.',
-        'Fastest KP earning rate when you stay disciplined.'
+        '-15 PM deducted immediately on overspend.'
       ],
-      rewardsExplanation: '+70 KP + 0.25x rapid multiplier build-up up to 5.0x max.',
-      penaltiesExplanation: '-20 KP deduction and full multiplier reset to 1.0x.'
+      rewardsExplanation:
+        'Keep up your no-overspending streak to earn +15 PM per daily streak and +30 PM per weekly streak.',
+      penaltiesExplanation:
+        '-15 PM deducted per overspend. PM drops below 0 into negative balance, and Mother will relentlessly nag you to control your spending.'
     }
   }
 };
